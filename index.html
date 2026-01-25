@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Street Parking</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  text-align: center;
+  color: #333;
+}
+
+h1 {
+  padding: 20px;
+  color: white;
+  font-size: 32px;
+}
+
+.dashboard {
+  margin: 20px auto;
+  padding: 20px;
+  width: 90%;
+  max-width: 900px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.parking-area {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.slot {
+  position: relative;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.slot:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.free {
+  background: #c8e6c9;
+}
+
+.occupied {
+  background: #ffcdd2;
+}
+
+.slot img {
+  width: 70px;
+}
+
+.status {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.info {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚗 Smart Street Parking Sensor System</h1>
+
+<div class="dashboard">
+  <h2>Street Parking Status</h2>
+  <div class="parking-area" id="parkingArea"></div>
+
+  <div class="info">
+    🟢 Green = Available &nbsp;&nbsp; 🔴 Red = Occupied <br/>
+    Click slot to simulate car detection
+  </div>
+</div>
+
+<script>
+const parkingArea = document.getElementById("parkingArea");
+const totalSlots = 8;
+
+for (let i = 1; i <= totalSlots; i++) {
+  const slot = document.createElement("div");
+  const isFree = Math.random() > 0.5;
+
+  slot.classList.add("slot", isFree ? "free" : "occupied");
+
+  slot.innerHTML = `
+    <div>Slot ${i}</div>
+    <img src="${isFree ? 'https://cdn-icons-png.flaticon.com/512/743/743922.png' : 'https://cdn-icons-png.flaticon.com/512/744/744465.png'}">
+    <div class="status">${isFree ? 'Available' : 'Occupied'}</div>
+  `;
+
+  slot.addEventListener("click", () => {
+    slot.classList.toggle("free");
+    slot.classList.toggle("occupied");
+
+    const statusText = slot.querySelector(".status");
+    const img = slot.querySelector("img");
+
+    if (slot.classList.contains("free")) {
+      statusText.textContent = "Available";
+      img.src = "https://cdn-icons-png.flaticon.com/512/743/743922.png";
+    } else {
+      statusText.textContent = "Occupied";
+      img.src = "https://cdn-icons-png.flaticon.com/512/744/744465.png";
+    }
+  });
+
+  parkingArea.appendChild(slot);
+}
+</script>
+
+</body>
+</html>
